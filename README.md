@@ -59,19 +59,19 @@ The amount of cards a player needs to pull to automatically win that hand, assum
 - The amount of time (in seconds) between the dealer dealing cards. 0.3985 is default. 
 
 ### defaultBet: number
-The amount of money a player bets by default. 10 is default. 
+- The amount of money a player bets by default. 10 is default. 
 
 ### minBet: number
-The minimum amount of money a player can bet. 1 is default. 
+- The minimum amount of money a player can bet. 1 is default. 
 
 ### maxBet: number
-The maximum amount of money a player can bet. 100 is default. 
+- The maximum amount of money a player can bet. 100 is default. 
 
 ### bettingTime: number
-The amount of time (in seconds) a player has to bet. 20 is default. 
+- The amount of time (in seconds) a player has to bet. 20 is default. 
 
 ### initialPlayers: {Players}
-The player(s) that will be in the game initially. 
+- The player(s) that will be in the game initially. 
 
 ## Methods 
 
