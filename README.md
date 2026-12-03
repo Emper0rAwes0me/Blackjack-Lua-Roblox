@@ -143,24 +143,24 @@ Shuffle the game's card set in-place. Takes 1 optional positional argument: <br 
 
 ### blackjack:CreateSet(deckAmount: number)
 Creates a set of cards using a specified amount of decks. Takes 1 positional argument: <br />
-`deckAmount: number` - The amount of decks to use in the set. Defaults to 4.
+`deckAmount: number` - The amount of decks to use in the set. Defaults to 4.<br />
 
 ### blackjack:DealerPlay()
-Continually draws cards for the dealer until handTotal>=17 (hard), or skips this if each player has blackjack or is bust.
+Continually draws cards for the dealer until handTotal>=17 (hard), or skips this if each player has blackjack or is bust.<br />
 
 
 ### blackjack:HandlePlayerAction(player: Player, playingHand: string)
-Handles a player's turn - including all actions they can take - and awaits their choice until timeout, or until they can no longer act. Takes two positional arguments:
-`player: Player` - The player taking their turn
-`playingHand: string` - The hand the player is playing.
+Handles a player's turn - including all actions they can take - and awaits their choice until timeout, or until they can no longer act. Takes two positional arguments:<br />
+`player: Player` - The player taking their turn. <br />
+`playingHand: string` - The hand the player is playing. <br />
 
 
 ### blackjack.getHandTotal(hand)
-Returns the total value of a given hand. Accounts for soft hands if a player has an ACE and goes above 21.
+Returns the total value of a given hand. Accounts for soft hands if a player has an ACE and goes above 21.<br />
 
 
 ### blackjack.getCardValue(card)
-Gets the value of a given card. Does not account for the possibility of an ACE being 1/11 and will only return 11.
+Gets the value of a given card. Does not account for the possibility of an ACE being 1/11 and will only return 11.<br />
 
 
 
