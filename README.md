@@ -3,7 +3,7 @@
 Lightweight Blackjack backend handler, built for Roblox. Uses events to communicate between the client and server, as well as using events to update the server on the game progress/important actions that have taken place.
 
 ## Create a Blackjack Game Instance
-The `new()` constructor takes 11 positional arguments - the only required one is the first (being the table name). Any unfilled options will be given a default value.
+The `new()` constructor takes 11 positional arguments - the only required one is the first for `tableName`. Any unfilled options will be given a default value.
 ```
 local serverScriptService = game:GetService("ServerScriptService")
 local blackjack = require(serverScriptService.Blackjack)
@@ -38,7 +38,7 @@ local blackjackGame = blackjack.new(tableName)
 These can be changed after initialization, however their validity is not checked and can cause errors if incorrectly set.
 
 ### tableName: string
-The name of the table. 
+The name of the table. Must be unique.
 
 ### deckAmount: number
 The amount of decks to use in a set. 4 is default, and is the minimum recommended.
