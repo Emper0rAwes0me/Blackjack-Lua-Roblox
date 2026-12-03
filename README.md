@@ -35,20 +35,21 @@ local blackjackGame = blackjack.new(tableName)
 ```
 
 ## Constructor Parameters and Object properties
-These can be changed after initialization, however their validity is not checked and can cause errors if incorrectly set.
+These can be changed after initialization, however their validity is not checked and can cause errors if incorrectly set. <br />
+Constructor parameter names are the same as their corresponding object property.<br />
 
 ### tableName: string
-The name of the table. Must be unique.
+The name of the table. Must be unique.<br />
 
 ### deckAmount: number
-The amount of decks to use in a set. 4 is default, and is the minimum recommended.
+The amount of decks to use in a set. 4 is default, and is the minimum recommended.<br />
 
 ### maxPenetrationPercent: number
 The percentage of the set that can be used before the set is shuffled. 0.6 is default. 
- - There is no recommended amount for this - a lower percentage means a much less predictable game and less card counting possibilities. 
+ - There is no recommended amount for this - a lower percentage means a much less predictable game and less card counting possibilities. <br />
  
 ### maxPlayTime: number 
-The maximum amount of time (in seconds) a player has to decide on an action during their turn. 20 is default, with 10 being a recommended minimum. 
+The maximum amount of time (in seconds) a player has to decide on an action during their turn. 20 is default, with 10 being a recommended minimum. <br />
 
 ### autoWinAmount: number
 The amount of cards a player needs to pull to automatically win that hand, assuming their total is below 21.
@@ -57,22 +58,50 @@ The amount of cards a player needs to pull to automatically win that hand, assum
  - This can be disabled by setting it to any number above 21.
 
 ### dealDelay: number
-- The amount of time (in seconds) between the dealer dealing cards. 0.3985 is default. 
+- The amount of time (in seconds) between the dealer dealing cards. 0.3985 is default. <br />
 
 ### defaultBet: number
-- The amount of money a player bets by default. 10 is default. 
+- The amount of money a player bets by default. 10 is default. <br />
 
 ### minBet: number
-- The minimum amount of money a player can bet. 1 is default. 
+- The minimum amount of money a player can bet. 1 is default. <br />
 
 ### maxBet: number
-- The maximum amount of money a player can bet. 100 is default. 
+- The maximum amount of money a player can bet. 100 is default. <br />
 
 ### bettingTime: number
-- The amount of time (in seconds) a player has to bet. 20 is default. 
+- The amount of time (in seconds) a player has to bet. 20 is default. <br />
 
 ### initialPlayers: {Players}
-- The player(s) that will be in the game initially. 
+- The player(s) that will be in the game initially.<br />
+
+## Additional Object properties
+
+### set: {} 
+The set of all cards that will be used to deal.<br />
+
+### playerCards: {}
+A Dictionary of player names that holds the cards they have for any playing hands they currently have.<br />
+
+### dealerCards: {}
+A 1 Dimensional array of all cards in the dealer's hands.
+
+### bets: {}
+A dictionary of player names that stores the bet placed on the game by each player.<br />
+
+### cutPoint: number
+The point at which the deck is shuffled once enough cards are drawn. Calculated with the following formula: <br />
+` math.floor(#self.set * maxPenetrationPercent)`
+
+### betEnd: number
+The unix time when betting will end. <br />
+
+### debugEnabled: boolean
+Used to enable/disable debug output. <br />
+
+### event: BindableEvent
+The event that the backend will fire to when game events happen. <br />
+
 
 ## Methods 
 
@@ -117,7 +146,7 @@ Creates a set of cards using a specified amount of decks. Takes 1 positional arg
 `deckAmount: number` - The amount of decks to use in the set. Defaults to 4.
 
 ### blackjack:DealerPlay()
-Continually draws cards for the dealer until handTotal>=17, or skips this if each player has blackjack or is bust.
+Continually draws cards for the dealer until handTotal>=17 (hard), or skips this if each player has blackjack or is bust.
 
 
 ### blackjack:HandlePlayerAction(player: Player, playingHand: string)
