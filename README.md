@@ -1,0 +1,137 @@
+# Blackjack-Lua-Roblox
+
+Lightweight Blackjack backend handler, built for Roblox. Uses events to communicate between the client and server, as well as using events to update the server on the game progress/important actions that have taken place.
+
+## Create a Blackjack Game Instance
+The `new()` constructor takes 11 positional arguments - the only required one is the first (being the table name). Any unfilled options will be given a default value.
+```
+local serverScriptService = game:GetService("ServerScriptService")
+local blackjack = require(serverScriptService.Blackjack)
+
+-- These values are the default that will be used if they are not specified on the constructor call.
+local tableName = "Table 1"
+local deckAmount = 4
+local maxPenetration = 0.6
+local maxPlayTime = 20
+local autoWinAmount = 6
+local dealDelay = 0.395
+local defaultBet = 10
+local minBet = 1
+local maxBet = 100
+local bettingTime = 20
+local initialPlayers - {}
+
+local blackjackGame = blackjack.new(tableName, deckAmount, maxPenetration, maxPlayTime, autoWinAmount, dealDelay, defaultBet, minBet, maxBet, bettingTime, initialPlayers)
+```
+
+You can also simply call the constructor with just a table name.
+```
+local serverScriptService = game:GetService("ServerScriptService")
+local blackjack = require(serverScriptService.Blackjack)
+
+local tableName = "Table 1"
+
+local blackjackGame = blackjack.new(tableName)
+```
+
+## Constructor Parameters and Object properties
+These can be changed after initialization, however their validity is not checked and can cause errors if incorrectly set.
+
+### tableName: string
+The name of the table. 
+
+### deckAmount: number
+The amount of decks to use in a set. 4 is default, and is the minimum recommended.
+
+# maxPenetrationPercent: number
+The percentage of the set that can be used before the set is shuffled. 0.6 is default. 
+ - There is no recommended amount for this - a lower percentage means a much less predictable game and less card counting possibilities. 
+ 
+maxPlayTime: number - The maximum amount of time (in seconds) a player has to decide on an action during their turn. 20 is default, with 10 being a recommended minimum. 
+
+### autoWinAmount: number
+The amount of cards a player needs to pull to automatically win that hand, assuming their total is below 21.
+ - 6 Is the default, however 7 can be used for a lower posbility of this happening. Anything above 7 is borderline impossible unless a larger deck amount is used.
+ - It should also be noted that even at 6, this is still an extremely unlikely scenario to happen. 
+ - This can be disabled by setting it to any number above 21.
+
+### dealDelay: number
+- The amount of time (in seconds) between the dealer dealing cards. 0.3985 is default. 
+
+### defaultBet: number
+The amount of money a player bets by default. 10 is default. 
+
+### minBet: number
+The minimum amount of money a player can bet. 1 is default. 
+
+### maxBet: number
+The maximum amount of money a player can bet. 100 is default. 
+
+### bettingTime: number
+The amount of time (in seconds) a player has to bet. 20 is default. 
+
+### initialPlayers: {Players}
+The player(s) that will be in the game initially. 
+
+## Methods 
+
+### blackjack:JoinTable(player: Player, position: number, money: number)
+Joins a player to the table and will consider them for further games. Takes 3 positional arguments:
+`player: Player` - The player instance of the player to join the table
+`position: number` - The player's physical position on the table (Used for turn order)
+`money: number` - The player's money/points available for them to bet. (This should be tracked using datastores externally, however it is also stored locally.) 
+
+### blackjack:LeaveTable(playerName: string)
+Removes a player from the table and will not consider them for further bets. 
+- If a player leaves mid-game, their hand will still be played but they will automatically stand, with their game results still being returned.
+
+### blackjack:Round()
+Starts a round of blackjack. Returns the results of each player's hand at the end of the round.
+
+### blackjack:TakeBets()
+Allows players to make bets for the next game. Fires a remote to the client of each player to begin the betting phase.
+- Will wait for every player to make a bet, or will timeout after the specified `bettingTime` has passed.
+
+### blackjack:Deal() 
+Deals two cards to all players currently on the table, as well as the dealer.
+
+### blackjack:DealCard(player: Player, handNumber: string)
+Deal a single card to a specified player in the specified hand they are playing and returns it. Takes 2 required positional arguments:
+`player: Player` - The player instance of the player to deal a card to.
+  - `Dealer` can be passed as the `player` argument to deal a card to the dealer.
+`handNumber: string` - The hand to deal a card to. (`"Hand1"` or `"Hand2"`)
+
+### blackjack:Shuffle(shuffleAmount: number)
+Shuffle the game's card set in-place. Takes 1 optional positional argument:
+`shuffleAmount: number` - The number of times the shuffle algorithm will be applied to the set. This defaults to 1 if unspecified.
+
+### blackjack:CreateSet(deckAmount: number)
+Creates a set of cards using a specified amount of decks. Takes 1 positional argument:
+`deckAmount: number` - The amount of decks to use in the set. Defaults to 4.
+
+### blackjack:DealerPlay()
+Continually draws cards for the dealer until handTotal>=17, or skips this if each player has blackjack or is bust.
+
+### blackjack:HandlePlayerAction(player: Player, playingHand: string)
+Handles a player's turn - including all actions they can take - and awaits their choice until timeout, or until they can no longer act. Takes two positional arguments:
+`player: Player` - The player taking their turn
+`playingHand: string` - The hand the player is playing.
+
+### blackjack.getHandTotal(hand)
+Returns the total value of a given hand. Accounts for soft hands if a player has an ACE and goes above 21.
+
+### blackjack.getCardValue(card)
+Gets the value of a given card. Does not account for the possibility of an ACE being 1/11 and will only return 11.
+
+
+
+
+
+
+
+
+
+
+
+
+
