@@ -167,10 +167,11 @@ function blackjack:HandlePlayerAction(player: Player, playingHand: string	)
 	
 	task.wait(self.dealDelay)
 	actionRemote:FireClient(player, playingHand, actions)
+	
 	startTimer = tick()
 	repeat task.wait() until not connection.Connected or tick() - startTimer >= self.maxPlayTime or not playerService:FindFirstChild(player.Name) or not self.players[player.Name]
 	
-	if tick() - startTimer >= self.maxPlayTime then
+	if tick() - startTimer >= self.maxPlayTime and playerService:FindFirstChild(player.Name) then
 		if self.debugEnabled then
 			print(`{self.tableName}: {player.Name} is taking too long. Standing their hand.`)
 		end
@@ -180,6 +181,7 @@ function blackjack:HandlePlayerAction(player: Player, playingHand: string	)
 	elseif not playerService:FindFirstChild(player.Name) then
 		connection:Disconnect()
 		self:LeaveTable(player.Name)
+		return "Stand"
 	end
 end
 
@@ -245,23 +247,30 @@ function blackjack:DealCard(player: Player, handNumber: string)
 	else
 		local playerName = player.Name
 		local hand = handNumber
+		
 		if not self.playerCards[playerName] then
 			self.playerCards[playerName] = {}
 			self.playerCards[playerName]["Hand1"] = {}
 			self.playerCards[playerName]["Hand2"] = {}
 		end
+		
 		local playerCards = self.playerCards[playerName]
 		table.insert(playerCards[hand], card)
+		
 		if self.debugEnabled then
 			print(`{self.tableName}: Card dealt to {player}: {card["Value"]} of {card["Suit"]}`)
 		end
+		
 		self.event:Fire(playerName, "Card", card, handNumber, playerCards)
 	end
+	
 	if self.dealDelay > 0 then
 		task.wait(self.dealDelay)
 	end
+	
 	table.insert(self.set, card)
 	self.totalCardsDealt += 1
+	
 	return card
 end
 
@@ -358,12 +367,12 @@ function blackjack:Round()
 			end
 		end
 	else
-		for playerName, playerInfo in self.players do
+		local function playerTurn(playerName)
 			if self.players[playerName] and self.bets[playerName] then
 				if self.debugEnabled then
 					print(`{self.tableName}: {playerName}'s turn.`)
 				end
-				
+
 				local player = playerService:FindFirstChild(playerName)
 				if player then
 					local autoStand = self:HandlePlayerAction(player, "Hand1")
@@ -372,6 +381,18 @@ function blackjack:Round()
 					end
 				end
 			end
+		end
+		local turnOrder = 1
+		local plays = 0
+		local playerAmount = getDictLength(self.players)
+		while plays < playerAmount do 
+			for playerName, playerInfo in self.players do
+				if playerInfo["TablePos"] == turnOrder then
+					playerTurn(playerName)
+					break
+				end
+			end
+			turnOrder += 1
 		end
 		
 		local dealerTotal = self:DealerPlay()
