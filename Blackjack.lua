@@ -57,7 +57,26 @@ function blackjack.getCardValue(card)
 	return value
 end
 
-function blackjack:HandlePlayerAction(player, playingHand)
+function blackjack.getHandTotal(hand)
+	local total = 0
+	for _,card in hand do 
+		if type(card) == "table" then
+			total += blackjack.getCardValue(card)
+		end
+	end
+	if total > 21 then
+		for _,card in hand do 
+			if type(card) == "table" then
+				if card["Value"] == "Ace" then
+					total -= 10
+				end
+			end
+		end
+	end
+	return total
+end
+
+function blackjack:HandlePlayerAction(player: Player, playingHand: string	)
 	local startTimer = tick()
 	local playerName = player.Name
 	local playerCards = self.playerCards[playerName]
@@ -191,26 +210,8 @@ function blackjack:DealerPlay()
 	return handTotal
 end
 
-function blackjack.getHandTotal(hand)
-	local total = 0
-	for _,card in hand do 
-		if type(card) == "table" then
-			total += blackjack.getCardValue(card)
-		end
-	end
-	if total > 21 then
-		for _,card in hand do 
-			if type(card) == "table" then
-				if card["Value"] == "Ace" then
-					total -= 10
-				end
-			end
-		end
-	end
-	return total
-end
-
 function blackjack:CreateSet(deckAmount: number)
+	local deckAmount = deckAmount or 4
 	for _ = 1, deckAmount do
 		for _,suit in SUITS do
 			for _,value in VALUES do
@@ -429,7 +430,7 @@ function blackjack:JoinTable(player: Player, position: number, money: number)
 	end
 end
 
-function blackjack:LeaveTable(playerName)
+function blackjack:LeaveTable(playerName: string)
 	self.players[playerName] = nil
 	
 	if self.playerCards[playerName] then
@@ -442,6 +443,8 @@ end
 
 
 --[[
+tableName: string - The name of the table. 
+
 deckAmount: number - The amount of decks to use in a set. 4 is default, and is the minimum recommended.
 
 maxPenetrationPercent: number - The percentage of the set that can be used before the set is shuffled. 0.6 is default. 
@@ -465,11 +468,9 @@ maxBet: number - The maximum amount of money a player can bet. 100 is default.
 bettingTime: number - The amount of time (in seconds) a player has to bet. 20 is default. 
 
 initialPlayers: {Players} - The player(s) that will be in the game initially. 
-
-tableName: string - The name of the table. 
 --]]
 
-function blackjack.new(deckAmount: number, maxPenetrationPercent: number, maxPlayTime: number, autoWinAmount: number, dealDelay:number, defaultBet: number, minBet: number, maxBet: number, bettingTime: number, initialPlayers: {Players}, tableName: string)
+function blackjack.new(tableName: string, deckAmount: number, maxPenetrationPercent: number, maxPlayTime: number, autoWinAmount: number, dealDelay:number, defaultBet: number, minBet: number, maxBet: number, bettingTime: number, initialPlayers: {Players})
 	maxPlayTime = maxPlayTime or 20
 	maxPenetrationPercent = maxPenetrationPercent or 0.6
 	deckAmount = math.floor(deckAmount) or 4
@@ -486,7 +487,7 @@ function blackjack.new(deckAmount: number, maxPenetrationPercent: number, maxPla
 	end
 	
 	if not tonumber(deckAmount) or deckAmount < 1 then
-		warn("deckAmount must be a number greater than 0.")
+		warn("deckAmount must be an integer greater than 0.")
 		return
 	end
 	
