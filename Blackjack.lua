@@ -389,10 +389,12 @@ function blackjack:Round()
 			for playerName, playerInfo in self.players do
 				if playerInfo["TablePos"] == turnOrder then
 					playerTurn(playerName)
+					plays += 1
 					break
 				end
 			end
 			turnOrder += 1
+			task.wait() -- not required but its going here so im not responsible for a crash
 		end
 		
 		local dealerTotal = self:DealerPlay()
