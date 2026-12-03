@@ -4,7 +4,7 @@ Lightweight Blackjack backend handler, built for Roblox. Uses events to communic
 
 ## Create a Blackjack Game Instance
 The `new()` constructor takes 11 positional arguments - the only required one is the first for `tableName`. Any unfilled options will be given a default value.
-```
+```lua
 local serverScriptService = game:GetService("ServerScriptService")
 local blackjack = require(serverScriptService.Blackjack)
 
@@ -25,7 +25,7 @@ local blackjackGame = blackjack.new(tableName, deckAmount, maxPenetration, maxPl
 ```
 
 You can also simply call the constructor with just a table name.
-```
+```lua
 local serverScriptService = game:GetService("ServerScriptService")
 local blackjack = require(serverScriptService.Blackjack)
 
