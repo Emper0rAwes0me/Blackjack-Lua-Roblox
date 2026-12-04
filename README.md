@@ -84,7 +84,7 @@ The set of all cards that will be used to deal.<br />
 A Dictionary of player names that holds the cards they have for any playing hands they currently have.<br />
 
 ### dealerCards: {}
-A 1 Dimensional array of all cards in the dealer's hands.
+A one-dimensional array of all cards in the dealer's hands.
 
 ### bets: {}
 A dictionary of player names that stores the bet placed on the game by each player.<br />
@@ -160,7 +160,7 @@ Returns the total value of a given hand. Accounts for soft hands if a player has
 
 
 ### blackjack.getCardValue(card)
-Gets the value of a given card. Does not account for the possibility of an ACE being 1/11 and will only return 11.<br />
+Gets the value of a given card. Will always return 11 for ACE.<br />
 
 
 
