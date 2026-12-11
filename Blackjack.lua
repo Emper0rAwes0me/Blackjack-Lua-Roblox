@@ -2,8 +2,8 @@ local replicatedStorage = game:GetService("ReplicatedStorage")
 local serverStorage = game:GetService("ServerStorage")
 local playerService = game:GetService("Players")
 
-local actionRemote = replicatedStorage.Action or Instance.new("RemoteEvent", replicatedStorage)
-local betRemote = replicatedStorage.Bet or Instance.new("RemoteEvent", replicatedStorage)
+local actionRemote = replicatedStorage.Action or Instance.new("UnreliableRemoteEvent", replicatedStorage)
+local betRemote = replicatedStorage.Bet or Instance.new("UnreliableRemoteEvent", replicatedStorage)
 
 actionRemote.Name = "Action"
 betRemote.Name = "Bet"
