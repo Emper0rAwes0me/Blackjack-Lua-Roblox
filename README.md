@@ -134,8 +134,8 @@ Deals two cards to all players currently on the table, as well as the dealer. <b
 ### blackjack:DealCard(player: Player, handNumber: string)
 Deal a single card to a specified player in the specified hand they are playing and returns it. Takes 2 required positional arguments: <br />
 `player: Player` - The player instance of the player to deal a card to. <br />
-  - "`Dealer`" can be passed as the `player` argument to deal a card to the dealer. <br /><br />
-  `handNumber: string` - The hand to deal a card to. (`"Hand1"` or `"Hand2"`) <br />
+`handNumber: string` - The hand to deal a card to. (`"Hand1"` or `"Hand2"`) <br />
+  - "`Dealer`" can be passed as the `player` argument to deal a card to the dealer. <br />
 
 
 ### blackjack:Shuffle(shuffleAmount: number)
