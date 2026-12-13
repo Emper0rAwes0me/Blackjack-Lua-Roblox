@@ -1,6 +1,8 @@
 # Blackjack-Lua-Roblox
 
-Lightweight Blackjack backend handler, built for Roblox. Uses events to communicate between the client and server, as well as using events to update the server on the game progress/important actions that have taken place.
+Lightweight Blackjack backend handler, built for Roblox. Uses events to communicate between the client and server, as well as using events to update the server on the game progress/important actions that have taken place. <br />
+<br />
+Please note that all forms of playable gambling are against Roblox TOS, regardless of if there are rewards involved. This was created for fun.<br />
 
 ## Create a Blackjack Game Instance
 The `new()` constructor takes 11 positional arguments - the only required one is the first for `tableName`. Any unfilled options will be given a default value.
